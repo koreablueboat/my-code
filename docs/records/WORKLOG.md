@@ -1,5 +1,21 @@
 # RC 보트 작업 일지
 
+## 2026년 12월 1일 저장소 정리와 CLAUDE.md 작성
+
+- 프로젝트 현황을 점검했다. 소프트웨어는 시험을 통과했으나 실물 운항은 미승인이며, 무부하 GPIO 폭 정밀도 FAIL과 Pi 정지·전원 상실 외부 계측 대기는 그대로다. 코드와 기존 시험 판정은 변경하지 않았다.
+- 변경 파일:
+  - `test saving point` 삭제. 저장 시험용 임시 파일이며 참조하는 곳이 없었다(`052efb1`).
+  - `src/kaboat_motor/`의 `boat_motor_node.py.20261111-154532.bak`, `pca_backend.py.20261111-154532.bak`을 `backups/stray-bak-20261111/`로 옮겼다. 현재 코드와 다른 유일한 사본이라 지우지 않았다. Git 제외 대상이라 커밋에는 없다.
+  - `CLAUDE.md` 신규 작성(`9885ec8`). 안전 원칙, 구조, 빌드·테스트, 기록 규칙을 담았다. 실물 운항 승인 여부는 지침 문구가 아니라 `~/approved/` 현장 승인 프로파일과 이 폴더의 PASS 승인 근거로 판단하도록 적었으므로, 승인 시점에 지침을 고칠 필요가 없다.
+- 실행한 검사:
+  - `backups/`의 최종본 2개(`manual-dual-final`, `manual-rc-final`) sha256 검사 OK. 나머지 tar 파일은 체크섬 파일이 없어 검증하지 않았다.
+  - `/usr/bin/python3 -m pytest -q src/kaboat_manual/test_manual_launcher.py src/kaboat_motor/` 139개 통과.
+  - `/usr/bin/python3 -m pytest -q rc_preview_trial/ bench_variable_trial/` 24개 통과.
+  - `colcon test`는 실행하지 않았다.
+- 남은 일:
+  - `backups/`(77 MB)를 Pi 밖에 보관하기.
+  - 11월 25일 항목의 실물 운항 전 남은 단계 3가지. BCM27 미배선 불일치 해결을 포함한다.
+
 ## 2026년 11월 25일 무부하 RC 가변 PWM 종합 및 우회전 최종 분석
 
 ### 공식 판정과 끝값 전용 비교
